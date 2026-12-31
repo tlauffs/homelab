@@ -37,6 +37,21 @@ services:
       - "/data/servers/mc:/data"
     restart: unless-stopped
 
+  nitrox:
+    image: cuteminded/nitrox-server:latest
+    profiles: ["nitrox"]
+    tty: true
+    stdin_open: true
+    volumes:
+      - "/data/servers/nitrox:/app/config/Nitrox"
+      - "/data/servers/subnautica:/mnt/subnautica"
+    ports:
+      - "11000:11000/udp"
+    environment:
+      SUBNAUTICA_INSTALLATION_PATH: "/mnt/subnautica"
+    restart: unless-stopped
+    stop_grace_period: 2m
+
 networks:
   my-net:
     driver: bridge

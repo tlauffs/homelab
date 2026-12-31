@@ -22,6 +22,22 @@
     group: "{{ homelab_user }}"
     mode: '0755'
 
+- name: Ensure nitrox data directory exists
+  file:
+    path: "{{ data_directory }}/servers/nitrox"
+    state: directory
+    owner: "{{ homelab_user }}"
+    group: "{{ homelab_user }}"
+    mode: '0755'
+
+- name: Ensure subnautica game files directory exists
+  file:
+    path: "{{ data_directory }}/servers/subnautica"
+    state: directory
+    owner: "{{ homelab_user }}"
+    group: "{{ homelab_user }}"
+    mode: '0755'
+
 - name: Upload docker-compose.yml template
   template:
     src: docker-compose.yml.j2
